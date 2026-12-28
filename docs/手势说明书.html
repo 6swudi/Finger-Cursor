@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>指·标 · 隔空手势鼠标 手势说明书</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 620px;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #1f2a24;
+    background: #f3efe6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 620px;
+    background:
+      radial-gradient(circle at 88% 3%, rgba(255, 176, 92, .28), transparent 32%),
+      radial-gradient(circle at 4% 30%, rgba(64, 170, 140, .16), transparent 30%),
+      #faf7f0;
+    padding: 40px 36px 34px;
+  }
+  /* ---------- header ---------- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 2.5px; font-weight: 700;
+    color: #1f7a63; background: #e3f2ec;
+    padding: 6px 14px; border-radius: 999px;
+  }
+  h1 {
+    margin-top: 18px;
+    font-size: 39px; line-height: 1.24; font-weight: 800;
+    letter-spacing: .5px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Microsoft YaHei", serif;
+  }
+  h1 em { font-style: normal; color: #1f7a63; }
+  h1 .brand { display: block; font-size: 62px; line-height: 1.12; letter-spacing: 4px; color: #1f7a63; }
+  h1 .brand .mid { color: #ff9c4a; margin: 0 -6px; }
+  h1 .tagline { display: block; margin-top: 10px; font-size: 24px; line-height: 1.45; font-weight: 800; letter-spacing: .5px; }
+  .sub { margin-top: 12px; font-size: 14px; color: #66756d; letter-spacing: .3px; }
+
+  /* ---------- quick start ---------- */
+  .quick {
+    margin-top: 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    background: #1f2a24; color: #f6f2e8;
+    border-radius: 16px; padding: 13px 12px;
+    font-size: 12px; font-weight: 600;
+  }
+  .quick > span { white-space: nowrap; }
+  .quick b { color: #ffc57a; font-weight: 800; margin-right: 2px; }
+  .quick .arw { color: #8fa096; font-weight: 400; }
+
+  /* ---------- section title ---------- */
+  .sec { margin-top: 26px; display: flex; align-items: center; gap: 10px; }
+  .sec .bar { width: 5px; height: 17px; border-radius: 3px; background: #1f7a63; }
+  .sec h2 { font-size: 16px; font-weight: 800; letter-spacing: 1px; }
+  .sec small { font-size: 11.5px; color: #8a968e; font-weight: 400; margin-left: 2px; }
+
+  /* ---------- gesture grid ---------- */
+  .grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .item {
+    display: flex; gap: 11px; align-items: flex-start;
+    background: #fffdf9;
+    border: 1px solid #e8e2d4;
+    border-radius: 16px;
+    padding: 13px 13px 12px;
+  }
+  .ico {
+    flex: none; width: 46px; height: 46px; border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px; line-height: 1;
+    background: #eef4f0;
+  }
+  .ico.warm { background: #fdf0df; }
+  .ico.blue { background: #e8effa; }
+  .txt { min-width: 0; }
+  .t { font-size: 14.5px; font-weight: 800; letter-spacing: .2px; }
+  .d { margin-top: 3px; font-size: 12px; line-height: 1.55; color: #637067; }
+  .chips { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip {
+    font-size: 10.5px; font-weight: 700; color: #1f7a63;
+    background: #e3f2ec; border-radius: 6px; padding: 2px 6px;
+  }
+  .chip.plus { background: transparent; color: #9aa69e; padding: 2px 0; }
+  .wide { grid-column: span 2; }
+
+  /* ---------- tips ---------- */
+  .tips {
+    margin-top: 12px; background: #fffdf9; border: 1px solid #e8e2d4;
+    border-radius: 16px; padding: 6px 16px;
+  }
+  .tips li {
+    list-style: none; display: flex; gap: 9px;
+    padding: 9px 0; font-size: 12.3px; line-height: 1.6; color: #42514a;
+    border-bottom: 1px dashed #ece6d8;
+  }
+  .tips li:last-child { border-bottom: none; }
+  .tips li::before {
+    content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%;
+    background: #ffb05c; margin-top: 6px;
+  }
+  .tips li b { color: #1f2a24; }
+
+  /* ---------- footer ---------- */
+  .foot {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid #e3ddcf;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: #93a096;
+  }
+  .foot .bug {
+    font-size: 12px; font-weight: 700; color: #b4552a;
+    background: #fdeadd; padding: 5px 11px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <header>
+    <span class="eyebrow">🖐 指·标 · 手势说明书</span>
+    <h1><span class="brand">指<span class="mid">·</span>标</span><span class="tagline">对着摄像头伸伸手，电脑光标<em>听你的</em></span></h1>
+    <p class="sub">Windows 电脑 + 摄像头 · 解压即用 · 不联网 · 画面只在本机识别</p>
+  </header>
+
+  <div class="quick">
+    <span><b>①</b> 解压文件夹</span>
+    <span class="arw">→</span>
+    <span><b>②</b> 双击 Start-FingerCursor.bat</span>
+    <span class="arw">→</span>
+    <span><b>③</b> 手离镜头 40~80cm 做手势</span>
+  </div>
+
+  <!-- ============ 01 光标与点击 ============ -->
+  <div class="sec"><span class="bar"></span><h2>01 · 光标与点击</h2><small>日常用得最多的四个动作</small></div>
+  <div class="grid">
+
+    <div class="item">
+      <div class="ico">🖐️</div>
+      <div class="txt">
+        <div class="t">移动光标</div>
+        <div class="d">张开手掌。光标跟着指尖走，手放下就停在原地。</div>
+        <div class="chips"><span class="chip">张掌</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="ico">🤏</div>
+      <div class="txt">
+        <div class="t">冻结光标（开关）</div>
+        <div class="d">捏一下 = 冻结，再捏一下 = 解除。冻结时只是光标定住不动，点击、滚动等照常。</div>
+        <div class="chips"><span class="chip">拇指</span><span class="chip plus">+</span><span class="chip">小指</span><span class="chip plus">· 捏一下</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="ico warm">🖱️</div>
+      <div class="txt">
+        <div class="t">左键 / 双击</div>
+        <div class="d">捏一下 = 单击；连捏两下 = 双击（第二下在约 0.6 秒内都算，程序直接发标准双击）。</div>
+        <div class="chips"><span class="chip">拇指</span><span class="chip plus">+</span><span class="chip">中指</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="ico warm">🖱️</div>
+      <div class="txt">
+        <div class="t">右键</div>
+        <div class="d">捏一下弹出右键菜单，和鼠标右键一样。</div>
+        <div class="chips"><span class="chip">拇指</span><span class="chip plus">+</span><span class="chip">无名指</span></div>
+      </div>
+    </div>
+
+    <div class="item wide">
+      <div class="ico warm">🖱️</div>
+      <div class="txt">
+        <div class="t">按住左键（拖选文字 / 拖拽窗口）</div>
+        <div class="d">三根手指同时捏住 = 按住左键不放，这时移动食指就能拖选 / 拖拽；松开任意一指 = 抬起左键。</div>
+        <div class="chips"><span class="chip">拇指</span><span class="chip plus">+</span><span class="chip">中指</span><span class="chip plus">+</span><span class="chip">无名指</span><span class="chip plus">· 同时捏住</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 02 滚动 ============ -->
+  <div class="sec"><span class="bar"></span><h2>02 · 上下滚动</h2><small>像握拳竖大拇指</small></div>
+  <div class="grid">
+
+    <div class="item">
+      <div class="ico blue">👍</div>
+      <div class="txt">
+        <div class="t">向上滚动</div>
+        <div class="d">握拳竖大拇指朝上，保持 0.2 秒开始滚。手往上推越滚越快，停住保持速度。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="ico blue">👎</div>
+      <div class="txt">
+        <div class="t">向下滚动</div>
+        <div class="d">握拳竖大拇指朝下，保持 0.2 秒开始滚。手往下推越滚越快，停住保持速度。</div>
+      </div>
+    </div>
+
+    <div class="item wide">
+      <div class="ico">🛑</div>
+      <div class="txt">
+        <div class="t">立刻停下来</div>
+        <div class="d">拇指放下，或手移开画面 = 立刻停止滚动（不等、不滑行）。手停着不动 = 保持当前速度；反向移动 = 减速。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 03 其他快捷操作 ============ -->
+  <div class="sec"><span class="bar"></span><h2>03 · 其他快捷操作</h2><small>看视频、切窗口时顺手用</small></div>
+  <div class="grid">
+
+    <div class="item">
+      <div class="ico">✊</div>
+      <div class="txt">
+        <div class="t">空格键（播放 / 暂停）</div>
+        <div class="d">先张开手掌约 0.1 秒，再握拳 0.15~1 秒后松开。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="ico">⏸️</div>
+      <div class="txt">
+        <div class="t">暂停 / 恢复追踪</div>
+        <div class="d">先张开手掌，再握拳按住 1 秒。松手不会误发空格。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="ico">🤟</div>
+      <div class="txt">
+        <div class="t">任务视图 Win+Tab</div>
+        <div class="d">中指、无名指收起，拇指 / 食指 / 小指张开。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="ico">🙌</div>
+      <div class="txt">
+        <div class="t">网页放大 / 缩小</div>
+        <div class="d">两只手掌张开，一开一合。间距拉大 = 放大，缩回 = 缩小。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 小贴士 ============ -->
+  <div class="sec"><span class="bar"></span><h2>04 · 小贴士</h2></div>
+  <ul class="tips">
+    <li><span><b>手势小窗：</b>识别到手势时，屏幕右下角会弹出小卡片——手势图 + 当前操作（如「左键单击」，滚动加速会显示「向上滚动 ×2.4」），不挡鼠标点击；不想看可在托盘右键 Hide gesture HUD。</span></li>
+    <li><span><b>不跳屏：</b>手放下或移出画面，光标停在原地；再举手时从当前位置接着走，不会跳回屏幕中间。</span></li>
+    <li><span><b>防误触：</b>捏合需要连续 2 帧（约 0.07 秒）确认；握拳类动作都要求「先张掌约 0.1 秒」，随手一攥不会触发。</span></li>
+    <li><span><b>只认你的主手：</b>手掌明显更小（远处 / 背景）的手直接忽略；出现第二只大小相近的手时，你的手继续单独操作，只有两只手都张开才进入缩放、双拳才切屏。</span></li>
+    <li><span><b>看不清手？</b>手离镜头 40~80 厘米，别背对窗户逆光。托盘右键 → Show preview 看识别效果。</span></li>
+    <li><span><b>想退出：</b>右键右下角托盘图标 → Quit 指·标，或双击「Stop-FingerCursor.bat」。</span></li>
+    <li><span><b>不顺手可以调：</b>记事本打开 finger_cursor.py，顶部改灵敏度、平滑度、滚动速度，保存后重启即可。</span></li>
+  </ul>
+
+  <footer class="foot">
+    <span>指·标 · 基于开源项目 Gesture Mouse（MIT）二次开发</span>
+    <span class="bug">内测中 · 遇到 bug 欢迎反馈 🙏</span>
+  </footer>
+
+</div>
+</body>
+</html>
